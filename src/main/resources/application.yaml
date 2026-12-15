@@ -1,0 +1,23 @@
+spring:
+  application:
+    name: library-management
+
+server:
+  port: 8081
+
+# ===== LAB 3 | HOMEWORK / CONFIGURATION PROPERTIES: changing these values switches rules without editing Java. =====
+library:
+  # ===== LAB 3 | HOMEWORK / PLUGGABLE STRATEGY: 'fixed' activates FixedBorrowingPolicy; use 'role' for RoleBasedBorrowingPolicy. =====
+  policy: fixed
+  # ===== LAB 3 | HOMEWORK / FIXED BORROWING LIMIT: maximum active books per member when policy=fixed. =====
+  fixed-limit: 2
+  # ===== LAB 3 | HOMEWORK / ROLE-BASED LIMITS: used only when library.policy=role. =====
+  role-limits:
+    # ===== LAB 3 | HOMEWORK / STUDENT RULE: 2 active books. =====
+    student: 2
+    # ===== LAB 3 | HOMEWORK / REGULAR RULE: 3 active books. =====
+    regular: 3
+    # ===== LAB 3 | HOMEWORK / PREMIUM RULE: 5 active books. =====
+    premium: 5
+  # ===== LAB 3 | HOMEWORK / EVENT THRESHOLD: publish BorrowingThresholdEvent when count is GREATER than 1. =====
+  event-threshold: 1
